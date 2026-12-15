@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "冻结目标包括 n = N。1980 年重述写作 x > x₀，在自然数截点上可通过调整阈值处理该差别，仍须单独核对被覆盖整数的端点。",
+      "clause": "eventual-threshold",
+      "conclusion": "每个足够大的截点都须存在完整的两重覆盖。证明给出肯定答案，否证排除任何可行的最终阈值。",
+      "definitions": "自然数上的最终成立等价于存在下界，使该性质在该下界及其后的每个自然数成立。固定 Lin 定理用 Filter.atTop 表达这一条件。",
+      "dependencies": "对应只用自然数次序与 Filter.atTop 的最终量词语义。题库源分类由论文确定，数论存在性由固定解答支持。",
+      "hypotheses": "N ≤ n 是进入覆盖断言的唯一截点条件。正文的 n 为正整数，可把任一有效阈值提高到至少一。",
+      "nonvacuity": "每个自然数 N 后均有无穷多个自然数 n，阈值蕴含式不能靠空截点集合满足。n = 2 时只有一个可用素数。",
+      "quantifiers": "先存在一个自然数阈值 N，随后遍历所有不小于该阈值的自然数 n。阈值独立于 n 和被覆盖的整数。",
+      "scope_and_credit": "Acta 原句未明写阈值。Thomas F. Bloom 的 Erdős Problems 689 明示充分大惯例，Erdős 1980 年第 108 页也明确讨论最终两重覆盖。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模 2 同样只选一个类。域外素数、合数及零处的函数值都不能通过素数区间筛选参与计数。",
+      "clause": "one-class-per-prime",
+      "conclusion": "函数编码一个作用于整个覆盖区间的选类方案。同一素数的类在检验各个 x 时保持固定。",
+      "definitions": "自然数 c p 代表唯一的模 p 剩余类。任意模正素数的剩余类都可取自然数代表元，函数可任意补全到其他输入。",
+      "dependencies": "使用自然数函数、素数的正性及自然数的模同余。冻结目标的覆盖谓词直接读取 c，未引入选类之外的对象。",
+      "hypotheses": "同一素数在同一截点只能选一个类。函数值无需预先约化到零至 p 减一，因为同余关系只依赖余数。",
+      "nonvacuity": "取常值函数可构成一个选类方案，覆盖义务仍要求每个被覆盖整数实际命中至少两个不同的模数。",
+      "quantifiers": "对每个符合阈值的 n 先选取一个函数 c，随后用同一个函数检验所有整数 x。不同 n 可以有不同的选择。",
+      "scope_and_credit": "每个可用素数恰选一个类来自 Erdős 1979 年原句。E467 还需要为同一组可用素数给出一份全局二分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Acta 第 79 页扫描本写 x ≤ n。1980 年第 108 页式（7）后的文字写 n < x，此处的 x 是截点。",
+      "clause": "covered-positive-interval",
+      "conclusion": "整数一与整数 n 都必须具备至少两次命中。中英题面给出相同的闭区间和同样的全称要求。",
+      "definitions": "自然数上的 Finset.Icc 1 n 对应所有从一到 n 的整数，覆盖原文所称的正整数范围。",
+      "dependencies": "用 Finset.Icc 的闭区间成员语义比对正整数范围。Lin 的定理同样对 Finset.Icc 1 n 中的全部成员断言覆盖。",
+      "hypotheses": "x 必须同时满足下界一和上界 n。负整数及零在两种表示中都排除，筛选素数的区间另行规定。",
+      "nonvacuity": "截点至少为一时区间含整数一，且右端点就是截点本身。对任一有限阈值，总有此类截点须覆盖。",
+      "quantifiers": "选类方案确定后，内层全称量词遍历区间中的每个 x，允许不同的 x 命中不同的素数。",
+      "scope_and_credit": "右端点遵循 Erdős 的 Acta 原文与第 689 题索引。1980 年的严格整数截点在参考文献中作为重述说明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 n 是素数则 p = n 有资格。p = 2 在 n ≥ 2 时有资格，p = 1 永远不通过素性筛选。",
+      "clause": "prime-interval",
+      "conclusion": "只有区间内的素数模数能对覆盖次数作贡献。含在区间中的合数没有计数资格。",
+      "definitions": "Finset.Icc 2 n 给出自然数闭区间，p.Prime 保留其中的素数。Lin 把未筛选的下界写成一，素性会排除一。",
+      "dependencies": "区间成员关系加上自然数素数至少为二，给出冻结筛集与固定解答筛集逐元素一致的依据。",
+      "hypotheses": "一项计数资格要求 p 至少为二、至多为 n 且为素数。完整谓词还同时检查该 p 下的模同余。",
+      "nonvacuity": "所有 n ≥ 3 都含素数二和三，因此有足够的不同模数可形成候选命中。是否命中取决于整个选类方案。",
+      "quantifiers": "对每个给定截点和每个被覆盖整数，从同一个闭区间筛选所有合格的素数。筛选过程不会重复同一素数。",
+      "scope_and_credit": "Acta 对素数给出闭区间两端。Erdős 1980 年式（7）后也写明模数为不超过截点的素数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "代表元可以大于 p，更换成同余的代表元保持原命中集合。即使 x 等于 p，也按相同的取余规则检查。",
+      "clause": "modular-hit",
+      "conclusion": "对一个合格素数，当且仅当 x 落入已经选定的模 p 类时，该素数被计入 x 的命中次数。",
+      "definitions": "自然数模同余表示双方除以 p 的余数相等。相等关系对称，因此 Lean 中交换等式两边保留相同的命中条件。",
+      "dependencies": "对应使用 Mathlib 自然数模同余和其对称性。Lean 筛选谓词同时要求素性，用相同模数计算同余。",
+      "hypotheses": "此同余用筛选中的同一个素数 p 作为模数，c p 是事先为该 p 选择的类的自然数代表。",
+      "nonvacuity": "同余条件确实排除不匹配的类。例如奇数模二命中奇数类，选取偶数类时该素数不计入该奇数的次数。",
+      "quantifiers": "在固定截点的同一选类函数之下，对每个被覆盖整数 x 和每个合格素数 p 单独判定是否命中。",
+      "scope_and_credit": "两种语言与 Acta 原文使用相同的 x、代表元下标 p 及模数 p。冻结 Lean 与固定 Lin 定理采用相同操作数顺序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰好两次通过，一次和零次都失败。Acta 括号中的任意重数及 Green 第 45 题的十重情形各有自己的要求。",
+      "clause": "two-distinct-moduli",
+      "conclusion": "冻结目标问是否最终实现逐点两重覆盖，基数下界允许三次或更多命中。肯定该命题回答完整的两重子问。",
+      "definitions": "Finset 基数计数不同成员。筛集大小至少为二等价于存在两个不同的合格素数，且二者各自命中该整数。",
+      "dependencies": "只用有限集合的去重与基数语义即可比对结论。固定 Lin 声明给出同一基数下界，源码审查确认其调用最终证明。",
+      "hypotheses": "计数前同时检查闭区间、素性与模同余。两项命中须来自不同的素数，每个素数在有限集合里只出现一次。",
+      "nonvacuity": "两个不同模数不能靠重复同一个素数凑足。E467 的每组各一次会给出两次命中，还要求分组对所有整数一致。",
+      "quantifiers": "每个被覆盖整数都必须有至少两个不同的命中素数。两个见证可随整数改变，选类函数在给定截点保持一致。",
+      "scope_and_credit": "原问题与二重子问归 Paul Erdős。Linmiao Xu 的冻结声明是同范围肯定解，数学归功另注明 Przemek Chojecki 的贪心匹配方法。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "68c5a23244cb1529a82fc11fb76a903f036747ba705b506ba9ec2f1c79864d37",
+  "repository": "lean4human/L4H-20261215-042730-29FA-ErdosTwofoldCoveringByPrimeResidueClasses",
+  "reviewer_operation": "site-review-Qu_uxSBSRg8P0k3ZerH2soEst-7pWP39POAd8Yg5MN8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1979 年 Acta 第 79 页第 3 节末句在扫描页上清楚写出正整数 x ≤ n、素数 2 ≤ p ≤ n 和至少两条同余，括号另提一般重数。固定索引第 689 题给出充分大的惯例。冻结目标为每个达阈值的截点选择一整套类，并逐点计数。自然数与正整数的差别由正端点或提高阈值处理，模同余交换两侧保持等价。1980 年 Annals 第 108 页第 6 节问题 6 的式（7）用 n < x 且阈值结论为 f(x) ≥ 2；它是重述出处。固定 Lin 证明基于同一闭整数区间，最终量词展开及素性排除一后完全对应。E467 的每个截点还须预先给出覆盖所有目标的素数全局二分，属于独立要求。",
+  "source_digest": "77b8be7c8acb4db60fade6246101c7b4812679c8ea9e0afd7628be39430c0469",
+  "target_id": "proposition"
+}
