@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-042730-29FA-ErdosTwofoldCoveringByPrimeResidueClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "75be8c381a9ae8e0f17bcf4107a1afdddadabc6a43840356c094b7bf8d48e417",
+      "source": {
+        "revision": "7a82237c955e61fca51a4cb849a0ee40bd3b1d23",
+        "path": "README.md",
+        "sha256": "54d3ca629f0ad8c3e105cba8236bce80138161a137426c9dc5af6dfcfd4ef711",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Some unconventional problems in number theory, Section 3, printed page 79, closing question, twofold case. Erdős Problems 689 states the threshold explicitly.",
+        "prior_credit": "Paul Erdős posed the question. The fixed Formal Conjectures entry credits Przemek Chojecki’s greedy matching reduction together with an unconditional Fourier-analytic counting estimate, and records the external proof links. The fixed Lean proof establishes eventual double covering."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a threshold $N_0$ such that, for every $n\\ge N_0$, the residue classes can be chosen so that every integer $x$ with $1\\le x\\le n$ satisfies $x\\equiv c_p\\pmod p$ for at least $2$ distinct primes $2\\le p\\le n$?",
+          "title": "Erdős’s question on twofold covering by prime residue classes",
+          "value": "The target fixes the prime and integer endpoints, so a checked proof can settle the twofold covering question for every sufficiently large interval."
+        },
+        "zh": {
+          "statement": "是否存在阈值 $N_0$，使得对每个 $n\\ge N_0$ 都能选取这些剩余类，并使每个满足 $1\\le x\\le n$ 的整数 $x$ 都对至少 $2$ 个满足 $2\\le p\\le n$ 的不同素数满足 $x\\equiv c_p\\pmod p$？",
+          "title": "Erdős 的素数模剩余类两重覆盖问题",
+          "value": "固定素数和整数区间的端点，使形式证明可以验证每个充分长区间的两重覆盖。"
+        }
+      }
+    }
+  }
 }
