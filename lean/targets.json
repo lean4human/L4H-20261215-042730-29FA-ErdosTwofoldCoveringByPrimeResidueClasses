@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "75be8c381a9ae8e0f17bcf4107a1afdddadabc6a43840356c094b7bf8d48e417",
-      "source": {
-        "revision": "e31cf95e045569e60437f4d0bf82ceb70da42e15",
-        "path": "README.md",
-        "sha256": "77b8be7c8acb4db60fade6246101c7b4812679c8ea9e0afd7628be39430c0469",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős, Some unconventional problems in number theory, Section 3, printed page 79, closing question, twofold case. Erdős Problems 689 states the threshold explicitly.",
-        "prior_credit": "Paul Erdős posed the question. The fixed Formal Conjectures entry credits Przemek Chojecki’s greedy matching reduction together with an unconditional Fourier-analytic counting estimate, and records the external proof links. The fixed Lean proof establishes eventual double covering."
-      },
       "reading": {
         "en": {
           "statement": "Is there a threshold $N_0$ such that, for every $n\\ge N_0$, the residue classes can be chosen so that every integer $x$ with $1\\le x\\le n$ satisfies $x\\equiv c_p\\pmod p$ for at least $2$ distinct primes $2\\le p\\le n$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 的素数模剩余类两重覆盖问题",
           "value": "固定素数和整数区间的端点，使形式证明可以验证每个充分长区间的两重覆盖。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "覆盖域从一到 n 均含端点，筛选域从二到 n 均含端点。1980 年的式（7）仍允许等于截点的素数，而其后文字对被覆盖整数使用严格不等式。",
+        "correspondence": {
+          "conclusion": "同一截点的同一组选类须覆盖区间中的每个整数，每个整数至少命中两个不同素数。接受肯定答案或该完整断言的否证。",
+          "correspondence": "封闭的 Lean 命题逐项实现题面量词、正整数范围、素数区间、模同余和最小基数。与固定解答的最终量词等价，后者用素性排除筛选前区间中多出的一。",
+          "definitions": "自然数函数以代表元给每个素数分配一个剩余类。取模余数相等决定某个整数是否命中，有限集合基数给出不同模数的命中数。",
+          "hypotheses": "先选一个自然数阈值，对每个达到阈值的截点重新允许选类，整数和素数分别取各自的闭区间。没有加入额外解析前提。",
+          "reviewer": "site-review-Qu_uxSBSRg8P0k3ZerH2soEst-7pWP39POAd8Yg5MN8",
+          "scope": "采用 Acta 1979 含整数右端点的两重子问。1980 年重述的严格截点、任意重数以及 E467 的全局二分各有单独的文献范围。",
+          "source_statement": "Paul Erdős，Some unconventional problems in number theory，Acta 33（1979）印刷第 79 页第 3 节末句，询问每个不超过截点的正整数能否命中至少两个所选素数剩余类。Erdős Problems 689 明示充分大的截点。"
+        },
+        "dependencies": "冻结 Target 只导入 Mathlib，使用 Nat.Prime、自然数模同余和 Finset 区间、筛选、基数。固定 Lin 定理的类型及依赖终点做了源码核读。",
+        "domains": "阈值、截点、目标整数、素数模数与剩余类代表元皆用自然数。闭区间限制正整数域和可用素数域，代表元无需约化。",
+        "evidence": {
+          "audit_sha256": "d648df38c2ba2ea9a9087828428d79f09546907251d0cdfe0f60c05681f59fd0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "68c5a23244cb1529a82fc11fb76a903f036747ba705b506ba9ec2f1c79864d37"
+        },
+        "nonvacuity": "有限阈值之后存在任意大的截点，正整数闭区间非空。每个整数仍须通过至少两个不同素数的实际同余检查。",
+        "preparer": "site-publication-e31cf95e045569e60437f4d0bf82ceb70da42e15",
+        "reviewer": "site-review-Qu_uxSBSRg8P0k3ZerH2soEst-7pWP39POAd8Yg5MN8",
+        "source_sha256": "77b8be7c8acb4db60fade6246101c7b4812679c8ea9e0afd7628be39430c0469",
+        "target_digest": "75be8c381a9ae8e0f17bcf4107a1afdddadabc6a43840356c094b7bf8d48e417"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Some unconventional problems in number theory, Section 3, printed page 79, closing question, twofold case. Erdős Problems 689 states the threshold explicitly.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question. The fixed Formal Conjectures entry credits Przemek Chojecki’s greedy matching reduction together with an unconditional Fourier-analytic counting estimate, and records the external proof links. The fixed Lean proof establishes eventual double covering.",
+        "revision": "e31cf95e045569e60437f4d0bf82ceb70da42e15",
+        "sha256": "77b8be7c8acb4db60fade6246101c7b4812679c8ea9e0afd7628be39430c0469"
+      },
+      "state": "ready",
+      "target_digest": "75be8c381a9ae8e0f17bcf4107a1afdddadabc6a43840356c094b7bf8d48e417"
     }
   }
 }
